@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:js='false' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:if cond='data:view.isHomepage'>
+<title>Birthday Royale: which birthday survives today?</title>
+<meta content='366 birthdays enter, one survives. A new battle every day, the same for everyone in the world. What place does your birthday get today?' name='description'/>
+<meta content='https://hewitt6.github.io/birthday-royale/og.jpg' property='og:image'/>
+<meta content='summary_large_image' name='twitter:card'/>
+<b:else/>
+<title><data:view.title.escaped/></title>
+</b:if>
+<b:include data='blog' name='all-head-content'/>
+<meta content='#070914' name='theme-color'/>
+<b:skin version='1.0.0'><![CDATA[
+@font-face{font-family:Archivo;src:url(https://hewitt6.github.io/birthday-royale/archivo-web.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--bg:#070914;--ink:#fff;--soft:#c9d2f5;--mute:#98a4d3;--gold:#ffd257;--card:#111736;--line:#34407a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-weight:900;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.bar{display:flex;align-items:center;gap:18px;padding:14px 20px;max-width:1080px;margin:0 auto}.bar a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}.bar .brand{font-weight:900;font-size:20px;margin-right:auto}
+.stripe{height:6px;background:linear-gradient(90deg,#42a5ff,#a16bff,#e35bff,#ff5bbf,#ff5470,#ff7a4d,#ffa63d,#ffc83d,#cdee1e,#28dc3f,#12d99b,#19d3f7)}
+/* home: the game first */
+.home{display:grid;justify-items:center;background:radial-gradient(120% 60vh at 50% 40vh,#1a2044,transparent)}
+#stage{position:relative;height:calc(100vh - 56px);height:calc(100dvh - 56px);aspect-ratio:9/16;max-width:100vw;font-weight:600;overflow:hidden}@media(max-aspect-ratio:9/16){#stage{height:auto;width:100vw}}
+#stage canvas{width:100%;height:100%;display:block}
+.pane{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:22px 24px;background:rgba(6,8,18,.8);backdrop-filter:blur(3px);overflow:auto}.pane[hidden]{display:none}
+.pane h1{font-size:clamp(34px,min(10.4vw,7.4vh),58px);line-height:.95}.pane p{margin:0;line-height:1.4;color:var(--soft);font-size:16px}
+.gold{color:var(--gold)}.row{display:grid;grid-template-columns:1.15fr 1fr .8fr;gap:8px}
+select,input,button{font:inherit;font-weight:600;font-size:17px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:#fff;padding:12px;width:100%;min-height:48px}
+button{cursor:pointer;font-weight:800}button:disabled{opacity:.55;cursor:default}.go{background:var(--gold);border-color:var(--gold);color:#1a1200;font-size:20px;font-weight:900;padding:14px}.ghost{background:none}
+.pane .small{font-size:13px;color:var(--mute)}.pane ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pane li{display:flex;align-items:baseline;gap:10px;background:var(--card);border-radius:14px;padding:12px 16px;font-size:18px}.pane li b{font-size:26px;font-weight:900;margin-left:auto}
+#mute{position:absolute;right:10px;top:10px;width:auto;min-height:0;padding:7px 13px;font-size:13px;opacity:.85;background:rgba(17,23,54,.7)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wrap{max-width:720px;margin:0 auto;padding:44px 20px 20px}.wrap>h2{font-size:32px;margin:0 0 16px}
+.cards{display:grid;gap:14px;margin:0 0 44px}.card{display:block;background:var(--card);border-radius:20px;padding:22px 24px;text-decoration:none;color:var(--soft)}.card b{display:block;color:#fff;font-size:24px;font-weight:900;line-height:1.15;margin-bottom:6px}.card:hover{background:#19214b}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+/* articles */
+.post{max-width:720px;margin:0 auto;padding:26px 20px 30px}.post>h1{font-size:clamp(38px,8vw,60px);margin:0 0 18px}.post h2{font-size:30px;margin:46px 0 12px}.post p{margin:0 0 16px;color:var(--soft)}.post strong{color:#fff;font-weight:800}
+.post ul{padding-left:20px;color:var(--soft)}.post li{margin:0 0 10px}.post .lead{font-size:20px;line-height:1.5}
+.post table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.post th{font-weight:700;text-align:left;color:var(--mute);font-size:14px;padding:8px 6px}.post td{padding:9px 6px;border-top:1px solid #232c5a}.post td:nth-child(n+3),.post th:nth-child(n+3){text-align:right}
+.sides{display:grid;gap:30px}@media(min-width:700px){.sides{grid-template-columns:1fr 1fr}}
+.foot{max-width:720px;margin:0 auto;padding:26px 20px 60px;color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 20px}.foot a{color:var(--mute)}
+/* tools */
+.tool{background:#0d1230;border-radius:26px;padding:22px;margin:22px 0 30px}.pick{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}#secret-tool .pick{grid-template-columns:1.6fr 1fr 1.1fr}.pick label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mute)}
+.ans{margin:20px 0 0;min-height:120px}.post .tool .hero{font-size:clamp(34px,8.4vw,54px);line-height:1;font-weight:900;color:#fff;margin:0 0 10px;letter-spacing:-.015em;text-wrap:balance}.post .tool .hero em{font-style:normal;color:var(--gold)}.post .tool .say{font-size:18px;margin:0 0 14px}
+.scale{position:relative;height:16px;border-radius:9px;margin:20px 0 6px}.scale i{position:absolute;top:-7px;width:8px;height:30px;margin-left:-4px;border-radius:5px;background:#fff;box-shadow:0 0 0 4px #0d1230}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:0 0 16px}
+.map{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:22px 0 8px}.map b{font-size:clamp(9px,2.4vw,13px);text-align:center;color:var(--mute);font-weight:800;text-transform:uppercase}.map button{min-height:0;padding:0;border:0;border-radius:5px;aspect-ratio:1.8;font-size:clamp(8px,2.3vw,13px);font-weight:800;line-height:1}.map button.me{outline:3px solid #fff;outline-offset:1px;z-index:1}
+.post .tool .note{font-size:14px;color:var(--mute);margin:10px 0 0}.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.list{list-style:none;margin:18px 0 0;padding:0!important;display:grid;gap:8px}.list li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;background:var(--card);border-radius:14px;padding:12px 16px;margin:0!important}.list b{color:#fff;font-weight:800}.list span{color:var(--soft);text-align:right}.list small{color:var(--mute);font-size:14px;grid-column:1/-1}.list li.past{opacity:.62}
+@media(max-width:560px){.bar{gap:4px 14px;padding:12px 16px;flex-wrap:wrap;font-size:15px}.bar .brand{font-size:17px}.tool{margin-left:-8px;margin-right:-8px;padding:18px 16px;border-radius:22px}.map{gap:2px}.map button{aspect-ratio:1.2;font-size:12px}.map b{font-size:9px}.list li{grid-template-columns:1fr}.list span{text-align:left}.pick select,.pick input{font-size:16px;padding:12px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+]]></b:skin>
+</head>
+<body>
+<b:if cond='data:view.isHomepage'>
+<main class='home'>
+<div id='stage'><canvas aria-label='Birthday battle' id='c'></canvas><button id='mute' type='button'>sound on</button>
+<section class='pane' id='setup'><h1>BIRTHDAY<br/>ROYALE</h1><p><span class='gold' id='today'></span><br/>366 birthdays enter. One survives. Everyone in the world gets the same battle today.</p>
+<div id='people' style='display:grid;gap:8px'></div><button class='ghost' id='add' type='button'>+ add mom, a friend, your crush</button><button class='go' id='go' type='button'>Start today&#8217;s battle</button>
+<p class='small'>No year needed. Nothing you type leaves this device.</p></section>
+<section class='pane' hidden='hidden' id='done'><h1 id='head'></h1><p id='line'></p><ol id='list'></ol><button class='go' id='share' type='button'>Share my place</button><div class='two'><button class='ghost' id='again' type='button'>Watch again</button><button class='ghost' id='change' type='button'>Change birthdays</button></div><p class='small' id='next'></p></section>
+</div>
+</main>
+<div class='stripe'></div>
+<div class='wrap'>
+<h2>More birthday toys</h2>
+<div class='cards'>
+<a class='card' href='/2026/12/how-rare-is-your-birthday.html'><b>How rare is your birthday?</b>85.7 million real births, ranked. September is crowded. Christmas is not.</a>
+<a class='card' href='/2026/12/your-secret-birthdays.html'><b>Your secret birthdays</b>You turn one billion seconds old only once. Find the exact day.</a>
+</div>
+<h2>How the battle works</h2>
+<div class='rules'>
+<p>All 366 dates start as equal squares. Each day a different disaster hits the calendar: a ball, a snake, a black hole, meteors, and fireworks at New Year. The last square left wins the day.</p>
+<p>The date itself is the random seed and a small physics simulation does the rest. Nobody picks the winner, and every phone in the world plays the same battle. Dates that have their birthday today get a shield that takes one hit.</p>
+<p>The people count is world population divided by the days in a year, so it is an average, not a census.</p>
+</div>
+</div>
+<b:else/>
+<header class='bar'><a class='brand' href='/'>Birthday Royale</a><a href='/2026/12/how-rare-is-your-birthday.html'>How rare?</a><a href='/2026/12/your-secret-birthdays.html'>Secret birthdays</a></header>
+<div class='stripe'></div>
+</b:if>
+<b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+<b:includable id='main'>
+<b:if cond='data:view.isSingleItem'>
+<b:loop values='data:posts' var='post'>
+<article class='post'><h1><data:post.title/></h1><data:post.body/></article>
+</b:loop>
+<b:else/>
+<b:if cond='!data:view.isHomepage'>
+<div class='wrap'><div class='cards'>
+<b:loop values='data:posts' var='post'>
+<a class='card' expr:href='data:post.url'><b><data:post.title/></b></a>
+</b:loop>
+</div></div>
+</b:if>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+<b:if cond='data:view.isSingleItem'>
+<div class='wrap'><h2>Now play today&#8217;s battle</h2><div class='cards'>
+<a class='card' href='/'><b>Birthday Royale</b>366 birthdays enter, one survives. What place does yours get today?</a>
+<a class='card' href='/2026/12/how-rare-is-your-birthday.html'><b>How rare is your birthday?</b>85.7 million real births, ranked.</a>
+</div></div>
+</b:if>
+<footer class='foot'><span>Birthday Royale</span><a href='/p/about.html'>About</a><a href='/p/privacy.html'>Privacy</a><a href='https://www.youtube.com/@BeyondComputeHQ'>Watch on YouTube</a></footer>
+<b:if cond='data:view.isHomepage'>
+<script defer='defer' src='https://hewitt6.github.io/birthday-royale/blog/play.js'></script>
+</b:if>
+</body>
+</html>
